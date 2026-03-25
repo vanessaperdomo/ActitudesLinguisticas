@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Actitudes Lingüísticas en Hablantes Jóvenes de Bogotá</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;900&display=swap');
+
+  :root {
+    --navy: #0d1b2a;
+    --blue: #1b4f72;
+    --teal: #1a7f8e;
+    --gold: #d4a017;
+    --light: #f0f4f8;
+    --white: #ffffff;
+    --gray: #6c757d;
+    --text: #1a1a2e;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0a0f1a;
+    color: var(--text);
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    background: rgba(13,27,42,0.95);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 32px;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  nav .logo { color: var(--gold); font-weight: 700; font-size: 0.9rem; letter-spacing: 1px; }
+  nav .nav-links { display: flex; gap: 6px; }
+  nav .nav-links button {
+    background: none; border: none; cursor: pointer;
+    color: rgba(255,255,255,0.55); font-size: 0.78rem;
+    padding: 6px 12px; border-radius: 20px;
+    transition: all 0.2s;
+  }
+  nav .nav-links button:hover,
+  nav .nav-links button.active { background: var(--teal); color: white; }
+
+  /* SLIDES */
+  .slide {
+    min-height: 100vh;
+    padding: 100px 48px 60px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.5s ease;
+  }
+  .slide.active { display: flex; }
+  @keyframes fadeIn { from { opacity:0; transform: translateY(16px); } to { opacity:1; transform: translateY(0); } }
+
+  .inner { max-width: 960px; width: 100%; }
+
+  /* SLIDE 1 – PORTADA */
+  #s1 {
+    background: linear-gradient(145deg, #0d1b2a 0%, #112240 60%, #0f3460 100%);
+    flex-direction: column;
+    text-align: center;
+  }
+  #s1 .badge {
+    display: inline-block;
+    background: rgba(212,160,23,0.15);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    padding: 6px 18px; border-radius: 20px;
+    font-size: 0.8rem; letter-spacing: 2px; text-transform: uppercase;
+    margin-bottom: 28px;
+  }
+  #s1 h1 {
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    font-weight: 900;
+    color: white;
+    line-height: 1.15;
+    margin-bottom: 20px;
+  }
+  #s1 h1 span { color: var(--gold); }
+  #s1 .subtitle {
+    font-size: 1.1rem; color: rgba(255,255,255,0.65);
+    max-width: 600px; margin: 0 auto 40px;
+    line-height: 1.7;
+  }
+  .pill-row { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-bottom: 48px; }
+  .pill {
+    background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.15);
+    color: rgba(255,255,255,0.8); padding: 7px 16px;
+    border-radius: 20px; font-size: 0.82rem;
+  }
+  .articles-count {
+    background: rgba(26,127,142,0.2); border: 1px solid var(--teal);
+    border-radius: 12px; padding: 20px 36px; display: inline-block;
+  }
+  .articles-count .num { font-size: 3rem; font-weight: 900; color: var(--teal); line-height: 1; }
+  .articles-count .lbl { color: rgba(255,255,255,0.6); font-size: 0.85rem; }
+
+  /* SLIDE 2 – ENFOQUE */
+  #s2 { background: var(--light); }
+  #s2 .inner {}
+
+  /* SLIDE 3 – ANTECEDENTES */
+  #s3 { background: var(--white); }
+
+  /* SLIDE 4 – OBJETIVO */
+  #s4 { background: linear-gradient(135deg, #0d1b2a, #1b4f72); color: white; }
+
+  /* SLIDE 5 – ALCANCE */
+  #s5 { background: var(--light); }
+
+  /* SLIDE 6 – CONCEPTOS */
+  #s6 { background: var(--white); }
+
+  /* SLIDE 7 – ARTICULOS */
+  #s7 { background: var(--light); }
+
+  /* SLIDE 8 – CONCLUSIONES */
+  #s8 { background: linear-gradient(135deg, #0f3460, #0d1b2a); color: white; }
+
+  /* HEADERS */
+  .slide-num {
+    font-size: 0.75rem; font-weight: 700; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 10px;
+  }
+  .slide-num.light { color: var(--gold); }
+  h2.title {
+    font-size: clamp(1.6rem, 3.5vw, 2.4rem);
+    font-weight: 800; line-height: 1.2; margin-bottom: 8px;
+    color: var(--navy);
+  }
+  h2.title.white { color: white; }
+  .divider {
+    width: 48px; height: 4px;
+    background: var(--teal); border-radius: 2px;
+    margin: 14px 0 28px;
+  }
+  .divider.gold { background: var(--gold); }
+
+  /* CARDS */
+  .grid-3 { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+  @media(max-width:700px) { .grid-3, .grid-2 { grid-template-columns: 1fr; } }
+
+  .card {
+    background: white; border-radius: 12px;
+    padding: 22px; border-top: 4px solid var(--teal);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+  }
+  .card.gold-top { border-top-color: var(--gold); }
+  .card.navy-top { border-top-color: var(--navy); }
+  .card h3 { font-size: 0.95rem; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+  .card p, .card li { font-size: 0.88rem; color: #444; line-height: 1.65; }
+  .card ul { padding-left: 16px; }
+
+  /* GLASS CARD (dark slides) */
+  .glass {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 14px; padding: 24px;
+  }
+  .glass h3 { color: var(--gold); font-size: 1rem; margin-bottom: 10px; }
+  .glass p, .glass li { color: rgba(255,255,255,0.82); font-size: 0.88rem; line-height: 1.7; }
+  .glass ul { padding-left: 18px; }
+
+  /* TIMELINE */
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content:''; position: absolute; left:0; top:0; bottom:0;
+    width:3px; background: linear-gradient(to bottom, var(--teal), var(--gold));
+    border-radius: 2px;
+  }
+  .tl-item { position: relative; margin-bottom: 22px; }
+  .tl-item::before {
+    content:''; position:absolute; left:-34px; top:4px;
+    width:12px; height:12px; border-radius:50%;
+    background: var(--teal); border: 2px solid white;
+    box-shadow: 0 0 0 3px rgba(26,127,142,0.3);
+  }
+  .tl-item h4 { font-size:0.9rem; font-weight:700; color:var(--navy); margin-bottom:4px; }
+  .tl-item p { font-size:0.83rem; color:#555; line-height:1.6; }
+  .tl-item .year {
+    display:inline-block; background: var(--teal);
+    color:white; padding:2px 10px; border-radius:10px;
+    font-size:0.75rem; font-weight:700; margin-bottom:5px;
+  }
+
+  /* ARTICLE TABLE */
+  .art-table { width:100%; border-collapse:collapse; font-size:0.82rem; }
+  .art-table th {
+    background: var(--navy); color:white;
+    padding: 10px 12px; text-align:left; font-weight:600;
+  }
+  .art-table td { padding: 10px 12px; border-bottom:1px solid #e8e8e8; color:#333; vertical-align:top; }
+  .art-table tr:nth-child(even) td { background:#f8fafc; }
+  .art-table tr:hover td { background:#e8f4f8; }
+  .tag {
+    display:inline-block; background: rgba(26,127,142,0.12);
+    color: var(--teal); padding:2px 8px; border-radius:8px;
+    font-size:0.75rem; font-weight:600;
+  }
+
+  /* OBJECTIVE BOX */
+  .obj-box {
+    background: rgba(255,255,255,0.1); border-left:5px solid var(--gold);
+    padding: 24px 28px; border-radius: 0 12px 12px 0;
+    margin-bottom: 24px;
+  }
+  .obj-box p { font-size:1.05rem; line-height:1.8; color:rgba(255,255,255,0.9); }
+
+  /* CONCEPT PILLS */
+  .concept-pill {
+    display:inline-block;
+    background: linear-gradient(135deg, var(--teal), var(--blue));
+    color:white; padding:8px 18px; border-radius:25px;
+    font-size:0.82rem; font-weight:600; margin:5px;
+  }
+
+  /* CONCLUSION LIST */
+  .concl-list { list-style:none; }
+  .concl-list li {
+    display:flex; align-items:flex-start; gap:14px;
+    padding: 14px 0; border-bottom:1px solid rgba(255,255,255,0.1);
+  }
+  .concl-list li:last-child { border-bottom:none; }
+  .concl-list .num {
+    min-width:32px; height:32px; background: var(--gold);
+    color: var(--navy); border-radius:50%;
+    display:flex; align-items:center; justify-content:center;
+    font-weight:800; font-size:0.85rem;
+  }
+  .concl-list p { color:rgba(255,255,255,0.85); font-size:0.9rem; line-height:1.65; }
+
+  /* NAV BUTTONS */
+  .nav-btns {
+    display:flex; gap:12px; justify-content:center;
+    position:fixed; bottom:28px; left:50%; transform:translateX(-50%);
+    z-index:99;
+  }
+  .nav-btns button {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.25);
+    color:white; padding:10px 24px; border-radius:25px;
+    cursor:pointer; font-size:0.85rem; font-weight:600;
+    backdrop-filter:blur(8px);
+    transition: all 0.2s;
+  }
+  .nav-btns button:hover { background:var(--teal); border-color:var(--teal); }
+  .nav-btns .slide-indicator {
+    background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.2);
+    color:rgba(255,255,255,0.7); padding:10px 18px; border-radius:25px;
+    font-size:0.82rem; display:flex; align-items:center;
+  }
+
+  .lead { font-size:1.05rem; color:#555; line-height:1.7; margin-bottom:24px; }
+  .lead.white { color:rgba(255,255,255,0.75); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="logo">ACTITUDES LINGÜÍSTICAS · BOGOTÁ</span>
+  <div class="nav-links">
+    <button onclick="goTo(1)" id="nb1" class="active">Portada</button>
+    <button onclick="goTo(2)" id="nb2">Enfoque</button>
+    <button onclick="goTo(3)" id="nb3">Antecedentes</button>
+    <button onclick="goTo(4)" id="nb4">Objetivo</button>
+    <button onclick="goTo(5)" id="nb5">Alcance</button>
+    <button onclick="goTo(6)" id="nb6">Conceptos</button>
+    <button onclick="goTo(7)" id="nb7">Artículos</button>
+    <button onclick="goTo(8)" id="nb8">Conclusiones</button>
+  </div>
+</nav>
+
+<!-- ============================================================ -->
+<!-- SLIDE 1: PORTADA -->
+<!-- ============================================================ -->
+<div class="slide active" id="s1">
+  <div class="inner">
+    <div class="badge">Investigación Sociolingüística</div>
+    <h1>Actitudes Lingüísticas en los <span>Hablantes Jóvenes</span> de Bogotá</h1>
+    <p class="subtitle">Un análisis de las percepciones, valoraciones e identidad lingüística de los jóvenes bogotanos frente a las variedades del español</p>
+    <div class="pill-row">
+      <span class="pill">🗣 Sociolingüística</span>
+      <span class="pill">🏙 Bogotá, Colombia</span>
+      <span class="pill">👥 Hablantes jóvenes</span>
+      <span class="pill">📚 10 artículos revisados</span>
+      <span class="pill">📅 1999–2022</span>
+    </div>
+    <div class="articles-count">
+      <div class="num">10</div>
+      <div class="lbl">artículos de investigación revisados</div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 2: ENFOQUE PREDOMINANTE -->
+<!-- ============================================================ -->
+<div class="slide" id="s2">
+  <div class="inner">
+    <p class="slide-num">02 / 08</p>
+    <h2 class="title">Enfoque Predominante</h2>
+    <div class="divider"></div>
+    <p class="lead">La investigación se fundamenta en un enfoque <strong>sociolingüístico de actitudes</strong>, apoyado en tres perspectivas complementarias.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <h3>🧠 Enfoque Sociolingüístico</h3>
+        <p>Analiza la relación entre lengua y sociedad, y las valoraciones que los jóvenes hacen sobre las variedades del español en distintos contextos sociales.</p>
+        <br><p style="color:var(--teal);font-weight:700;font-size:0.78rem;">Labov (1972), Moreno Fernández (2009)</p>
+      </div>
+      <div class="card gold-top">
+        <h3>💡 Enfoque Mentalista / Psicosocial</h3>
+        <p>Las actitudes lingüísticas son estados mentales internos formados por la interacción entre factores individuales y sociales que influyen en el comportamiento.</p>
+        <br><p style="color:var(--gold);font-weight:700;font-size:0.78rem;">Lambert (1960–1964), Baker (1992)</p>
+      </div>
+      <div class="card navy-top">
+        <h3>📊 Enfoque de Análisis del Discurso</h3>
+        <p>Estudia el discurso como acto comunicativo, analizando ideologías, creencias y la interacción social en los contextos juveniles.</p>
+        <br><p style="color:var(--navy);font-weight:700;font-size:0.78rem;">Van Dijk (2000), Villa (1997)</p>
+      </div>
+    </div>
+
+    <div style="margin-top:24px; background:white; border-radius:12px; padding:20px 24px; border-left:5px solid var(--teal);">
+      <h3 style="color:var(--navy);margin-bottom:8px;">Tres componentes de las actitudes (Garrett, 2010)</h3>
+      <div class="grid-3" style="margin-top:10px;">
+        <div style="text-align:center;padding:12px;">
+          <div style="font-size:1.6rem;margin-bottom:6px;">🔵</div>
+          <strong style="color:var(--navy);">Cognitivo</strong>
+          <p style="font-size:0.82rem;color:#555;margin-top:4px;">Creencias y estereotipos sobre el habla</p>
+        </div>
+        <div style="text-align:center;padding:12px;">
+          <div style="font-size:1.6rem;margin-bottom:6px;">❤️</div>
+          <strong style="color:var(--navy);">Afectivo</strong>
+          <p style="font-size:0.82rem;color:#555;margin-top:4px;">Emociones, orgullo o rechazo lingüístico</p>
+        </div>
+        <div style="text-align:center;padding:12px;">
+          <div style="font-size:1.6rem;margin-bottom:6px;">⚡</div>
+          <strong style="color:var(--navy);">Conativo</strong>
+          <p style="font-size:0.82rem;color:#555;margin-top:4px;">Intención de actuar según el contexto</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 3: ANTECEDENTES -->
+<!-- ============================================================ -->
+<div class="slide" id="s3">
+  <div class="inner">
+    <p class="slide-num">03 / 08</p>
+    <h2 class="title">Antecedentes de Investigación</h2>
+    <div class="divider"></div>
+    <p class="lead">Los estudios sobre actitudes lingüísticas en Colombia y Latinoamérica construyeron el marco previo para entender el fenómeno juvenil bogotano.</p>
+
+    <div class="timeline">
+      <div class="tl-item">
+        <span class="year">1999–2021</span>
+        <h4>Revisión de estudios colombianos – Mahecha Ovalle (2022)</h4>
+        <p>Análisis de investigaciones sobre actitudes lingüísticas en Colombia. Los estudios se centran principalmente en el dialecto bogotano, percibido como prestigioso. Variables como edad y sexo son las más utilizadas.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">2008</span>
+        <h4>Metodología para actitudes lingüísticas – González Martínez</h4>
+        <p>Establece las técnicas de medición: entrevista sociolingüística (Labov), técnica de pares ocultos <em>matched-guise</em> (Lambert) y cuestionarios de aceptabilidad (Blas Arroyo).</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">2014</span>
+        <h4>Actitudes lingüísticas en Colombia – Bernal, Munévar y Barajas</h4>
+        <p>Identifican actitudes de bogotanos frente a variedades del español. El dialecto bogotano se asocia con claridad, prestigio y formación educativa.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">2018</span>
+        <h4>Formas de tratamiento juvenil – Mahecha Ovalle</h4>
+        <p>Los jóvenes bogotanos usan formas nominales propias que reflejan identidad grupal. Los adultos las valoran negativamente por prejuicios hacia el habla juvenil.</p>
+      </div>
+      <div class="tl-item">
+        <span class="year">2018</span>
+        <h4>Medios de comunicación – Bernal Chávez y Díaz Romero</h4>
+        <p>El español colombiano es la variedad más preferida para medios (66,48%), valorada por claridad y "buen hablar".</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 4: OBJETIVO -->
+<!-- ============================================================ -->
+<div class="slide" id="s4">
+  <div class="inner">
+    <p class="slide-num light">04 / 08</p>
+    <h2 class="title white">Objetivo de Estudio</h2>
+    <div class="divider gold"></div>
+
+    <div class="obj-box">
+      <p>Analizar las <strong>actitudes lingüísticas de los jóvenes bogotanos</strong> (15–25 años) frente a las variedades del español colombiano, identificando cómo estas actitudes reflejan procesos de <strong>construcción de identidad</strong>, cohesión grupal y valoración del habla propia, considerando la influencia de factores sociales como la edad, el género y el nivel educativo.</p>
+    </div>
+
+    <div class="grid-2">
+      <div class="glass">
+        <h3>🎯 Objetivos Específicos</h3>
+        <ul>
+          <li>Describir las valoraciones cognitivas, afectivas y conativas que los jóvenes tienen sobre las variedades del español.</li>
+          <li>Identificar las formas de tratamiento nominal como marcadores de identidad juvenil.</li>
+          <li>Analizar el papel del prestigio lingüístico en la percepción del dialecto bogotano.</li>
+          <li>Determinar cómo los factores sociales influyen en las actitudes lingüísticas.</li>
+        </ul>
+      </div>
+      <div class="glass">
+        <h3>❓ Pregunta de Investigación</h3>
+        <p>¿Cuáles son las actitudes lingüísticas de los hablantes jóvenes de Bogotá frente a las variedades del español colombiano y cómo estas actitudes configuran su identidad lingüística y social?</p>
+        <br>
+        <h3>👥 Población</h3>
+        <p>Jóvenes de 15 a 25 años residentes en Bogotá D.C., con énfasis en la localidad de Kennedy y sectores populares.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 5: ALCANCE -->
+<!-- ============================================================ -->
+<div class="slide" id="s5">
+  <div class="inner">
+    <p class="slide-num">05 / 08</p>
+    <h2 class="title">Alcance de la Investigación</h2>
+    <div class="divider"></div>
+    <p class="lead">El estudio es de carácter <strong>descriptivo y cualitativo</strong>, con alcance exploratorio en algunos aspectos comparativos.</p>
+
+    <div class="grid-2">
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3>📐 Tipo de Alcance</h3>
+          <ul>
+            <li><strong>Descriptivo:</strong> caracteriza actitudes y creencias lingüísticas de los jóvenes (Hernández, Fernández y Baptista, 2010).</li>
+            <li><strong>Cualitativo:</strong> comprende percepciones, valoraciones y significados subjetivos.</li>
+            <li><strong>Comparativo:</strong> contrasta actitudes de adultos vs. jóvenes y variedades regionales vs. bogotana.</li>
+          </ul>
+        </div>
+        <div class="card gold-top">
+          <h3>🗺 Cobertura Geográfica</h3>
+          <ul>
+            <li>Bogotá D.C. (localidad de Kennedy y zona central)</li>
+            <li>Comparativo con otras regiones colombianas</li>
+            <li>Referencias comparativas con España y Venezuela</li>
+          </ul>
+        </div>
+      </div>
+      <div>
+        <div class="card" style="margin-bottom:16px;">
+          <h3>🛠 Instrumentos Utilizados</h3>
+          <ul>
+            <li><strong>Entrevista sociolingüística</strong> – captura habla espontánea</li>
+            <li><strong>Técnica matched-guise</strong> – detecta prejuicios inconscientes</li>
+            <li><strong>Cuestionarios de aceptabilidad</strong> – percepción de la norma</li>
+            <li><strong>Observación de prácticas comunicativas</strong> (Gibbs, 2012)</li>
+          </ul>
+        </div>
+        <div class="card navy-top">
+          <h3>⏱ Marco Temporal</h3>
+          <p>Revisión de estudios publicados entre <strong>1999 y 2022</strong>. El corpus de 10 artículos cubre dos décadas de investigación sociolingüística en Colombia y América Latina.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 6: CONCEPTOS CLAVE -->
+<!-- ============================================================ -->
+<div class="slide" id="s6">
+  <div class="inner">
+    <p class="slide-num">06 / 08</p>
+    <h2 class="title">Conceptos Clave</h2>
+    <div class="divider"></div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3>🗣 Actitudes Lingüísticas</h3>
+        <p>Disposiciones cognitivas, afectivas y conductuales de los hablantes frente a variedades lingüísticas o sus usuarios. Incluyen creencias, emociones y tendencias de acción.</p>
+        <br><p style="font-size:0.78rem;color:var(--gray);">Appel y Muysken (1987); Potter y Wetherell (1987); Garrett (2010)</p>
+      </div>
+      <div class="card gold-top">
+        <h3>👑 Prestigio Lingüístico</h3>
+        <p>Valoración social que los hablantes otorgan a una variedad lingüística. El dialecto bogotano ocupa el lugar de mayor prestigio en Colombia, asociado a formación educativa y claridad.</p>
+        <br><p style="font-size:0.78rem;color:var(--gray);">Hernández Campoy (2004); Álvarez (2005); Bernal (2016)</p>
+      </div>
+      <div class="card navy-top">
+        <h3>🔗 Identidad Lingüística</h3>
+        <p>La lengua como constructora de identidad personal y grupal. Los jóvenes utilizan formas propias de habla para demarcar pertenencia cultural y cohesión generacional.</p>
+        <br><p style="font-size:0.78rem;color:var(--gray);">González-Rátiva et al. (2018); Velásquez Pérez (2007)</p>
+      </div>
+      <div class="card">
+        <h3>💬 Fórmulas de Tratamiento Nominal</h3>
+        <p>Formas léxicas con las que los jóvenes se dirigen entre sí. Producto de resignificación y revitalización léxica; actúan como rasgo distintivo de identidad y cohesión grupal.</p>
+        <br><p style="font-size:0.78rem;color:var(--gray);">Mahecha-Ovalle (2018, 2021)</p>
+      </div>
+      <div class="card gold-top">
+        <h3>🌍 Variación Dialectal</h3>
+        <p>Diferencias lingüísticas entre regiones y grupos sociales del español colombiano (bogotano, costeño, paisa, etc.), cada una con valoraciones propias en la comunidad de hablantes.</p>
+        <br><p style="font-size:0.78rem;color:var(--gray);">Salazar (2019); Bernal, Munévar y Barajas (2014)</p>
+      </div>
+      <div class="card navy-top">
+        <h3>🛡 Lealtad Lingüística</h3>
+        <p>Apego y defensa que los hablantes manifiestan hacia su variedad propia. Incluso cuando un dialecto recibe valoraciones negativas externas, los hablantes mantienen fuerte identidad interna.</p>
+        <br><p style="font-size:0.78rem;color:var(--gray);">González-Rátiva et al. (2018); Ovalle (2022)</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 7: ARTÍCULOS -->
+<!-- ============================================================ -->
+<div class="slide" id="s7">
+  <div class="inner">
+    <p class="slide-num">07 / 08</p>
+    <h2 class="title">Corpus de Artículos Revisados</h2>
+    <div class="divider"></div>
+    <p class="lead">10 estudios fundamentales que soportan el marco teórico y empírico de la investigación.</p>
+
+    <div style="overflow-x:auto;">
+      <table class="art-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Título</th>
+            <th>Autor(es)</th>
+            <th>Año</th>
+            <th>Aporte clave</th>
+            <th>Categoría</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1</td>
+            <td>Preferencias sobre variedades de español en los medios de difusión</td>
+            <td>Bernal Chávez & Díaz Romero</td>
+            <td>2018</td>
+            <td>El español colombiano preferido en medios con 66,48%</td>
+            <td><span class="tag">Medios</span></td>
+          </tr>
+          <tr>
+            <td>2</td>
+            <td>Metodología para el estudio de las actitudes lingüísticas</td>
+            <td>González Martínez</td>
+            <td>2008</td>
+            <td>Marcos metodológicos: matched-guise, entrevista, cuestionario</td>
+            <td><span class="tag">Metodología</span></td>
+          </tr>
+          <tr>
+            <td>3</td>
+            <td>Estudios sobre actitudes lingüísticas en el contexto colombiano: una revisión</td>
+            <td>Mahecha Ovalle</td>
+            <td>2022</td>
+            <td>Revisión 1999–2021: dialecto bogotano como referente de prestigio</td>
+            <td><span class="tag">Colombia</span></td>
+          </tr>
+          <tr>
+            <td>4</td>
+            <td>Actitudes lingüísticas hacia las formas de tratamiento nominales usadas por jóvenes</td>
+            <td>Mahecha Ovalle</td>
+            <td>2018</td>
+            <td>Adultos valoran negativamente el habla juvenil por prejuicios</td>
+            <td><span class="tag">Juventud</span></td>
+          </tr>
+          <tr>
+            <td>5</td>
+            <td>Actitudes lingüísticas en España</td>
+            <td>Yraola</td>
+            <td>2014</td>
+            <td>Madrid percibida como zona de mejor español; factores socioeconómicos</td>
+            <td><span class="tag">España</span></td>
+          </tr>
+          <tr>
+            <td>6</td>
+            <td>Lenguaje e identidad en los adolescentes de hoy</td>
+            <td>Velásquez Pérez</td>
+            <td>2007</td>
+            <td>El lenguaje construye identidad y sentido de pertenencia en jóvenes</td>
+            <td><span class="tag">Identidad</span></td>
+          </tr>
+          <tr>
+            <td>7</td>
+            <td>Las fórmulas de tratamiento nominal: un rasgo de identidad lingüística en el habla juvenil</td>
+            <td>Mahecha-Ovalle</td>
+            <td>2021</td>
+            <td>Las fórmulas nominales son eje de identidad y cohesión grupal</td>
+            <td><span class="tag">Juventud</span></td>
+          </tr>
+          <tr>
+            <td>8</td>
+            <td>Actitudes lingüísticas en Colombia</td>
+            <td>Bernal, Munévar & Barajas</td>
+            <td>2014</td>
+            <td>Dialecto bogotano valorado positivamente por claridad y prestigio</td>
+            <td><span class="tag">Colombia</span></td>
+          </tr>
+          <tr>
+            <td>9</td>
+            <td>Las actitudes y creencias lingüísticas de estudiantes universitarios</td>
+            <td>Muñoz Muñoz</td>
+            <td>2019</td>
+            <td>Globalización genera desvalorización de lengua materna</td>
+            <td><span class="tag">Educación</span></td>
+          </tr>
+          <tr>
+            <td>10</td>
+            <td>Algunas creencias y actitudes lingüísticas de hablantes de España hacia las variedades hispánicas</td>
+            <td>Ariño Bizarro & Bernad Castro</td>
+            <td>2022</td>
+            <td>Actitudes reflejan identidad; género y edad influyen en percepciones</td>
+            <td><span class="tag">España</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ============================================================ -->
+<!-- SLIDE 8: CONCLUSIONES -->
+<!-- ============================================================ -->
+<div class="slide" id="s8">
+  <div class="inner">
+    <p class="slide-num light">08 / 08</p>
+    <h2 class="title white">Conclusiones</h2>
+    <div class="divider gold"></div>
+    <p class="lead white">Los estudios revisados convergen en cuatro hallazgos centrales sobre las actitudes lingüísticas de los jóvenes bogotanos.</p>
+
+    <ul class="concl-list">
+      <li>
+        <div class="num">1</div>
+        <p><strong style="color:var(--gold);">Prestigio del dialecto bogotano.</strong> El español de Bogotá mantiene su estatus de variedad "estándar" en medios y en la conciencia colectiva colombiana, valorado por su claridad, comprensión y formación educativa asociada.</p>
+      </li>
+      <li>
+        <div class="num">2</div>
+        <p><strong style="color:var(--gold);">El habla juvenil como identidad, no como degradación.</strong> Las formas nominales y léxicas propias de los jóvenes son procesos de resignificación y construcción de cohesión grupal, no errores o degradaciones del idioma.</p>
+      </li>
+      <li>
+        <div class="num">3</div>
+        <p><strong style="color:var(--gold);">Brecha generacional y prejuicios.</strong> Los adultos tienden a valorar negativamente el habla juvenil por prejuicios y estereotipos, sin reconocer su función social como marcador de identidad y pertenencia.</p>
+      </li>
+      <li>
+        <div class="num">4</div>
+        <p><strong style="color:var(--gold);">El prestigio es una construcción social.</strong> Las actitudes lingüísticas reflejan relaciones de poder, historia y factores como edad, género y educación. La globalización amenaza la valoración de la lengua materna y las variedades regionales.</p>
+      </li>
+    </ul>
+
+    <div class="glass" style="margin-top:24px;">
+      <h3>📌 Implicación Pedagógica</h3>
+      <p>La educación debe fomentar el respeto por las variedades regionales y el habla juvenil, promoviendo una conciencia lingüística que fortalezca la identidad cultural de los hablantes frente a los procesos de homogenización global.</p>
+    </div>
+  </div>
+</div>
+
+<!-- NAV BUTTONS -->
+<div class="nav-btns">
+  <button onclick="prev()">← Anterior</button>
+  <span class="slide-indicator" id="slideInd">1 / 8</span>
+  <button onclick="next()">Siguiente →</button>
+</div>
+
+<script>
+  let cur = 1;
+  const total = 8;
+
+  function goTo(n) {
+    document.getElementById('s' + cur).classList.remove('active');
+    document.getElementById('nb' + cur).classList.remove('active');
+    cur = n;
+    document.getElementById('s' + cur).classList.add('active');
+    document.getElementById('nb' + cur).classList.add('active');
+    document.getElementById('slideInd').textContent = cur + ' / ' + total;
+    window.scrollTo(0, 0);
+  }
+
+  function next() { if (cur < total) goTo(cur + 1); }
+  function prev() { if (cur > 1) goTo(cur - 1); }
+
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown') next();
+    if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') prev();
+  });
+</script>
+</body>
+</html>
